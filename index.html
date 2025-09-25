@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Say No Thyro - Teman Thyro</title>
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff8f0;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #ff6b35, #ff8e53, #f9d423);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+        
+        nav ul li a:hover {
+            border-bottom: 2px solid white;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 107, 53, 0.8), rgba(255, 142, 83, 0.8)), url('temanthyro.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem 0;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #e55a2b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Menu Section */
+        .menu-section {
+            padding: 4rem 0;
+            background-color: #fff;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #ff6b35;
+            font-size: 2rem;
+        }
+        
+        .menu-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .menu-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-card-content {
+            padding: 1.5rem;
+        }
+        
+        .menu-card h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+        
+        /* Content Pages */
+        .content-page {
+            display: none;
+            padding: 3rem 0;
+            min-height: 60vh;
+        }
+        
+        .content-page.active {
+            display: block;
+        }
+        
+        .content-page h2 {
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #ff8e53;
+            padding-bottom: 0.5rem;
+        }
+        
+        .content-page h3 {
+            color: #ff8e53;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .content-page p {
+            margin-bottom: 1rem;
+        }
+        
+        .content-page ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .content-page li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .thyroid-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 1.5rem auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Screening Form */
+        .screening-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .question-group {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+        
+        .question-group p {
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input {
+            margin-right: 0.5rem;
+        }
+        
+        .result {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .result.positive {
+            background: #ffe6e6;
+            border: 1px solid #ff6b35;
+            color: #d63031;
+        }
+        
+        .result.negative {
+            background: #e6ffe6;
+            border: 1px solid #2ecc71;
+            color: #27ae60;
+        }
+        
+        /* Login/Register Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+        
+        .modal h2 {
+            color: #ff6b35;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+            margin: 0 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .contact-info {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .social-links {
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            text-decoration: none;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                height: 50vh;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Say No Thyro</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" id="home-link">Homepage</a></li>
+                        <li><a href="#" id="contact-link">Contact Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Selamat Datang di Say No Thyro</h1>
+                <p>Platform edukasi dan screening awal untuk penyakit hipertiroidisme</p>
+                <a href="#menu" class="btn">Pelajari Lebih Lanjut</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Menu Utama</h2>
+            <div class="menu-cards">
+                <div class="menu-card" id="menu1">
+                    <div class="menu-card-content">
+                        <h3>Yuk Kenali Hipertiroidisme</h3>
+                        <p>Pelajari tentang apa itu hipertiroidisme, asalnya, penyebab, dan informasi penting lainnya.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem;">Baca Selengkapnya</a>
+                    </div>
+                </div>
+                <div class="menu-card" id="menu2">
+                    <div class="menu-card-content">
+                        <h3>Gejala dan Pencegahan</h3>
+                        <p>Ketahui gejala-gejala hipertiroidisme dan cara mencegahnya.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem;">Baca Selengkapnya</a>
+                    </div>
+                </div>
+                <div class="menu-card" id="menu3">
+                    <div class="menu-card-content">
+                        <h3>Screening Awal</h3>
+                        <p>Lakukan screening awal untuk mengetahui kecenderungan hipertiroidisme.</p>
+                        <a href="#" class="btn" style="margin-top: 1rem;">Mulai Screening</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Pages -->
+    <div class="container">
+        <!-- Hipertiroidisme Page -->
+        <section class="content-page" id="hipertiroid-page">
+            <h2>Yuk Kenali Hipertiroidisme</h2>
+            <img src="temanthyro.jpg" alt="Kelenjar Tiroid" class="thyroid-image">
+            <p>Hipertiroidisme adalah kondisi di mana kelenjar tiroid memproduksi hormon tiroid secara berlebihan. Kelenjar tiroid terletak di bagian depan leher dan berfungsi untuk mengatur metabolisme tubuh.</p>
+            
+            <h3>Apa itu Hipertiroidisme?</h3>
+            <p>Hipertiroidisme, juga dikenal sebagai tiroid yang terlalu aktif, terjadi ketika kelenjar tiroid menghasilkan terlalu banyak hormon tiroksin. Hal ini dapat mempercepat metabolisme tubuh, menyebabkan penurunan berat badan yang tidak disengaja, detak jantung yang cepat atau tidak teratur, berkeringat, dan gugup atau lekas marah.</p>
+            
+            <h3>Penyebab Hipertiroidisme</h3>
+            <ul>
+                <li><strong>Penyakit Graves:</strong> Penyakit autoimun yang merupakan penyebab paling umum dari hipertiroidisme.</li>
+                <li><strong>Nodul Tiroid:</strong> Benjolan di tiroid yang dapat menghasilkan hormon tiroid berlebihan.</li>
+                <li><strong>Tiroiditis:</strong> Peradangan kelenjar tiroid yang menyebabkan kebocoran hormon.</li>
+                <li><strong>Konsumsi Yodium Berlebihan:</strong> Terlalu banyak yodium dapat memicu hipertiroidisme.</li>
+                <li><strong>Pengobatan Tiroid:</strong> Terlalu banyak mengonsumsi obat hormon tiroid.</li>
+            </ul>
+            
+            <h3>Faktor Risiko</h3>
+            <ul>
+                <li>Riwayat keluarga dengan penyakit tiroid</li>
+                <li>Jenis kelamin perempuan (lebih rentan)</li>
+                <li>Riwayat penyakit autoimun tertentu</li>
+                <li>Stres emosional atau fisik yang signifikan</li>
+                <li>Merokok (meningkatkan risiko penyakit Graves)</li>
+            </ul>
+            
+            <a href="#" class="btn" id="back-from-hipertiroid">Kembali ke Beranda</a>
+        </section>
+
+        <!-- Gejala dan Pencegahan Page -->
+        <section class="content-page" id="gejala-page">
+            <h2>Gejala dan Pencegahan Hipertiroidisme</h2>
+            
+            <h3>Gejala Hipertiroidisme</h3>
+            <p>Gejala hipertiroidisme dapat bervariasi tergantung pada tingkat keparahan kondisi dan usia penderita. Berikut adalah gejala-gejala yang umum terjadi:</p>
+            <ul>
+                <li><strong>Penurunan berat badan yang tidak dapat dijelaskan</strong> meskipun nafsu makan normal atau meningkat</li>
+                <li><strong>Detak jantung cepat (takikardia)</strong> - biasanya lebih dari 100 denyut per menit</li>
+                <li><strong>Detak jantung tidak teratur (aritmia)</strong></li>
+                <li><strong>Jantung berdebar-debar (palpitasi)</strong></li>
+                <li><strong>Peningkatan nafsu makan</strong></li>
+                <li><strong>Gugup, cemas, dan lekas marah</strong></li>
+                <li><strong>Tremor</strong> - biasanya gemetar halus di tangan dan jari</li>
+                <li><strong>Berkeringat</strong></li>
+                <li><strong>Perubahan pola menstruasi</strong> pada wanita</li>
+                <li><strong>Peningkatan sensitivitas terhadap panas</strong></li>
+                <li><strong>Perubahan pola buang air besar</strong>, terutama lebih sering buang air besar</li>
+                <li><strong>Pembesaran kelenjar tiroid (gondok)</strong>, yang dapat muncul sebagai pembengkakan di dasar leher</li>
+                <li><strong>Kelelahan, kelemahan otot</strong></li>
+                <li><strong>Kesulitan tidur</strong></li>
+                <li><strong>Penipisan kulit</strong></li>
+                <li><strong>Rambut halus dan rapuh</strong></li>
+            </ul>
+            
+            <h3>Pencegahan Hipertiroidisme</h3>
+            <p>Meskipun tidak semua kasus hipertiroidisme dapat dicegah, terutama yang disebabkan oleh faktor genetik, ada beberapa langkah yang dapat mengurangi risiko:</p>
+            <ul>
+                <li><strong>Konsumsi yodium dengan bijak:</strong> Hindari konsumsi yodium berlebihan melalui makanan atau suplemen.</li>
+                <li><strong>Kelola stres:</strong> Stres dapat memicu atau memperburuk kondisi tiroid pada beberapa orang.</li>
+                <li><strong>Pemeriksaan rutin:</strong> Jika memiliki riwayat keluarga dengan penyakit tiroid, lakukan pemeriksaan rutin.</li>
+                <li><strong>Hindari merokok:</strong> Merokok dikaitkan dengan peningkatan risiko penyakit Graves.</li>
+                <li><strong>Pemantauan obat:</strong> Jika mengonsumsi obat yang mempengaruhi tiroid, ikuti petunjuk dokter dengan tepat.</li>
+                <li><strong>Diet seimbang:</strong> Konsumsi makanan kaya selenium dan seng yang penting untuk fungsi tiroid.</li>
+            </ul>
+            
+            <a href="#" class="btn" id="back-from-gejala">Kembali ke Beranda</a>
+        </section>
+
+        <!-- Screening Page -->
+        <section class="content-page" id="screening-page">
+            <h2>Screening Awal Hipertiroidisme</h2>
+            <p>Lakukan screening awal untuk mengetahui apakah Anda memiliki kecenderungan mengidap hipertiroidisme. Jawablah pertanyaan-pertanyaan berikut dengan jujur.</p>
+            
+            <div class="screening-form">
+                <div id="login-section">
+                    <h3>Login atau Daftar</h3>
+                    <p>Silakan login atau daftar untuk melanjutkan screening.</p>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <div class="modal-buttons">
+                        <button class="btn" id="login-btn">Login</button>
+                        <button class="btn" id="register-btn">Daftar</button>
+                    </div>
+                </div>
+                
+                <div id="screening-questions" style="display: none;">
+                    <h3>Kuesioner Screening</h3>
+                    
+                    <div class="question-group">
+                        <p>1. Apakah Anda mengalami pembengkakan di leher?</p>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="q1-yes" name="q1" value="yes">
+                                <label for="q1-yes">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="q1-no" name="q1" value="no">
+                                <label for="q1-no">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <p>2. Apakah Anda merasa kelelahan terus menerus?</p>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="q2-yes" name="q2" value="yes">
+                                <label for="q2-yes">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="q2-no" name="q2" value="no">
+                                <label for="q2-no">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <p>3. Apakah berat badan Anda turun tanpa sebab yang jelas?</p>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="q3-yes" name="q3" value="yes">
+                                <label for="q3-yes">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="q3-no" name="q3" value="no">
+                                <label for="q3-no">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <p>4. Apakah Anda mengalami tremor (gemetar) pada tangan?</p>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="q4-yes" name="q4" value="yes">
+                                <label for="q4-yes">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="q4-no" name="q4" value="no">
+                                <label for="q4-no">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <p>5. Apakah Anda sering mengalami jantung berdebar-debar?</p>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="q5-yes" name="q5" value="yes">
+                                <label for="q5-yes">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="q5-no" name="q5" value="no">
+                                <label for="q5-no">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-group">
+                        <p>6. Apakah aktivitas keringat Anda berlebih?</p>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="q6-yes" name="q6" value="yes">
+                                <label for="q6-yes">Ya</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="q6-no" name="q6" value="no">
+                                <label for="q6-no">Tidak</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" id="submit-screening">Submit Jawaban</button>
+                </div>
+                
+                <div class="result" id="positive-result">
+                    <h3>Hasil Screening</h3>
+                    <p>Berdasarkan jawaban Anda, Anda memiliki kecenderungan mengidap penyakit tiroid.</p>
+                    <p>Hasil ini bukan diagnosis pasti. Disarankan untuk berkonsultasi dengan dokter untuk pemeriksaan lebih lanjut.</p>
+                </div>
+                
+                <div class="result" id="negative-result">
+                    <h3>Hasil Screening</h3>
+                    <p>Berdasarkan jawaban Anda, Anda tidak memiliki kecenderungan mengidap penyakit tiroid.</p>
+                    <p>Tetap jaga kesehatan dengan pola hidup sehat dan perhatikan gejala-gejala yang mungkin muncul.</p>
+                </div>
+            </div>
+            
+            <a href="#" class="btn" id="back-from-screening">Kembali ke Beranda</a>
+        </section>
+
+        <!-- Contact Page -->
+        <section class="content-page" id="contact-page">
+            <h2>Contact Us</h2>
+            <p>Jika Anda memiliki pertanyaan atau membutuhkan informasi lebih lanjut, jangan ragu untuk menghubungi kami:</p>
+            
+            <div class="contact-info">
+                <p><strong>Email:</strong> temanthyro@gmail.com</p>
+                <p><strong>Instagram:</strong> @temanthyro</p>
+            </div>
+            
+            <p>Kami berkomitmen untuk memberikan informasi yang akurat dan membantu tentang hipertiroidisme.</p>
+            
+            <a href="#" class="btn" id="back-from-contact">Kembali ke Beranda</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="contact-info">
+                    <p>Email: temanthyro@gmail.com</p>
+                    <p>Instagram: @temanthyro</p>
+                </div>
+                <div class="social-links">
+                    <a href="mailto:temanthyro@gmail.com">Email</a> | 
+                    <a href="https://instagram.com/temanthyro" target="_blank">Instagram</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2025 Teman Thyro | Say No Thyro
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation Logic
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const homeLink = document.getElementById('home-link');
+            const contactLink = document.getElementById('contact-link');
+            const menu1 = document.getElementById('menu1');
+            const menu2 = document.getElementById('menu2');
+            const menu3 = document.getElementById('menu3');
+            
+            const hipertiroidPage = document.getElementById('hipertiroid-page');
+            const gejalaPage = document.getElementById('gejala-page');
+            const screeningPage = document.getElementById('screening-page');
+            const contactPage = document.getElementById('contact-page');
+            
+            const backFromHipertiroid = document.getElementById('back-from-hipertiroid');
+            const backFromGejala = document.getElementById('back-from-gejala');
+            const backFromScreening = document.getElementById('back-from-screening');
+            const backFromContact = document.getElementById('back-from-contact');
+            
+            const loginBtn = document.getElementById('login-btn');
+            const registerBtn = document.getElementById('register-btn');
+            const submitScreening = document.getElementById('submit-screening');
+            
+            const loginSection = document.getElementById('login-section');
+            const screeningQuestions = document.getElementById('screening-questions');
+            const positiveResult = document.getElementById('positive-result');
+            const negativeResult = document.getElementById('negative-result');
+            
+            // Show homepage (hide all content pages)
+            function showHomepage() {
+                hipertiroidPage.classList.remove('active');
+                gejalaPage.classList.remove('active');
+                screeningPage.classList.remove('active');
+                contactPage.classList.remove('active');
+                
+                // Reset screening page
+                loginSection.style.display = 'block';
+                screeningQuestions.style.display = 'none';
+                positiveResult.style.display = 'none';
+                negativeResult.style.display = 'none';
+                
+                // Reset form
+                document.getElementById('email').value = '';
+                document.getElementById('password').value = '';
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                });
+            }
+            
+            // Event Listeners
+            homeLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomepage();
+                window.scrollTo(0, 0);
+            });
+            
+            contactLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomepage();
+                contactPage.classList.add('active');
+                window.scrollTo(0, 0);
+            });
+            
+            menu1.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomepage();
+                hipertiroidPage.classList.add('active');
+                window.scrollTo(0, 0);
+            });
+            
+            menu2.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomepage();
+                gejalaPage.classList.add('active');
+                window.scrollTo(0, 0);
+            });
+            
+            menu3.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomepage();
+                screeningPage.classList.add('active');
+                window.scrollTo(0, 0);
+            });
+            
+            backFromHipertiroid.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomepage();
+                window.scrollTo(0, 0);
+            });
+            
+            backFromGejala.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomepage();
+                window.scrollTo(0, 0);
+            });
+            
+            backFromScreening.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomepage();
+                window.scrollTo(0, 0);
+            });
+            
+            backFromContact.addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomepage();
+                window.scrollTo(0, 0);
+            });
+            
+            // Screening Logic
+            loginBtn.addEventListener('click', function() {
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                if (email && password) {
+                    loginSection.style.display = 'none';
+                    screeningQuestions.style.display = 'block';
+                } else {
+                    alert('Silakan isi email dan password');
+                }
+            });
+            
+            registerBtn.addEventListener('click', function() {
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                if (email && password) {
+                    alert('Pendaftaran berhasil! Silakan login dengan informasi yang sama.');
+                    loginSection.style.display = 'none';
+                    screeningQuestions.style.display = 'block';
+                } else {
+                    alert('Silakan isi email dan password');
+                }
+            });
+            
+            submitScreening.addEventListener('click', function() {
+                // Check if all questions are answered
+                const questions = document.querySelectorAll('.question-group');
+                let allAnswered = true;
+                
+                questions.forEach((question, index) => {
+                    const radios = question.querySelectorAll('input[type="radio"]');
+                    let answered = false;
+                    
+                    radios.forEach(radio => {
+                        if (radio.checked) answered = true;
+                    });
+                    
+                    if (!answered) allAnswered = false;
+                });
+                
+                if (!allAnswered) {
+                    alert('Silakan jawab semua pertanyaan sebelum submit');
+                    return;
+                }
+                
+                // Calculate score
+                let score = 0;
+                for (let i = 1; i <= 6; i++) {
+                    const yesRadio = document.querySelector(`input[name="q${i}"][value="yes"]`);
+                    if (yesRadio.checked) score++;
+                }
+                
+                // Show result
+                screeningQuestions.style.display = 'none';
+                
+                if (score >= 3) {
+                    positiveResult.style.display = 'block';
+                    positiveResult.classList.add('positive');
+                } else {
+                    negativeResult.style.display = 'block';
+                    negativeResult.classList.add('negative');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
